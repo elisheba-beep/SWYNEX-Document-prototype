@@ -1,0 +1,29 @@
+=== T01 Normal input ===
+Checking: inputs/wiring.csv
+voltage      GPIO32  0 to 100 V -> 0.00 to 2.34 V
+current      GPIO33  0 to 100 mA -> 0.00 to 2.30 V
+temperature  GPIO34  -40 to 125 C -> 0.10 to 1.75 V
+LIMITATION  voltage: readings below 6.4 V are under 0.15 V (unreliable)
+LIMITATION  current: readings below 6.5 mA are under 0.15 V (unreliable)
+LIMITATION  temperature: readings below -35.0 C are under 0.15 V (unreliable)
+RESULT: PASS (0 errors)
+
+=== T02 Missing or empty input ===
+Checking: inputs/synthetic/wiring-missing-pin.csv
+voltage      GPIO32  0 to 100 V -> 0.00 to 2.34 V
+temperature  GPIO34  -40 to 125 C -> 0.10 to 1.75 V
+LIMITATION  voltage: readings below 6.4 V are under 0.15 V (unreliable)
+LIMITATION  temperature: readings below -35.0 C are under 0.15 V (unreliable)
+ERROR       current: missing gpio
+RESULT: FAIL (1 errors)
+
+=== T03 Constraint violation ===
+Checking: inputs/synthetic/wiring-overvoltage.csv
+voltage      GPIO32  0 to 100 V -> 0.00 to 3.19 V
+current      GPIO33  0 to 100 mA -> 0.00 to 2.30 V
+temperature  GPIO34  -40 to 125 C -> 0.10 to 1.75 V
+LIMITATION  voltage: readings below 4.7 V are under 0.15 V (unreliable)
+LIMITATION  current: readings below 6.5 mA are under 0.15 V (unreliable)
+LIMITATION  temperature: readings below -35.0 C are under 0.15 V (unreliable)
+ERROR       voltage: 3.19 V at 100 V exceeds 2.45 V
+RESULT: FAIL (1 errors)

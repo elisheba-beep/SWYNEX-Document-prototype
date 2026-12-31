@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,RESULT: PASS (0 errors),RESULT: PASS (0 errors),PASS,outputs/test-log.txt
+T02,Missing or empty input,current: missing gpio,ERROR current: missing gpio | RESULT: FAIL (1 errors),PASS,outputs/test-log.txt
+T03,Constraint violation,voltage: 3.19 V at 100 V exceeds 2.45 V,ERROR voltage: 3.19 V at 100 V exceeds 2.45 V | RESULT: FAIL (1 errors),PASS,outputs/test-log.txt

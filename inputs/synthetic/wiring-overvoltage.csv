@@ -1,0 +1,4 @@
+sensor,gpio,circuit,r_top_ohm,r_bottom_ohm,shunt_ohm,r_feedback_ohm,r_ground_ohm
+voltage,32,divider,100000,3300,,,
+current,33,shunt_amp,,,1,22000,1000
+temperature,34,tmp36,,,,,
